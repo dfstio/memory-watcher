@@ -35,6 +35,12 @@ This builds the program, installs it to `~/.cargo/bin`, and starts it now and at
 
 Start without `--stop` and read the log for a while. When the limits fit your work, install it again with `--stop`.
 
+For example, to stop runaway tests that Claude or Antigravity have started:
+
+```sh
+./install.sh --under claude --under Antigravity --notify --stop
+```
+
 ## Options
 
 | Option | Meaning |
