@@ -222,8 +222,11 @@ impl Watcher {
         for ((pid, _), ended) in self.look() {
             // Shows how close programs come to the limit.
             if ended.logged || ended.peak > self.options.max_one / 2 {
-                let peak = gb(ended.peak);
-                log(&format!("ended: {} (pid {pid}), peak {peak}", ended.name));
+                let (name, peak) = (&ended.name, gb(ended.peak));
+                log(&format!(
+                    "ended: {name} (pid {pid}), peak {peak}; {}",
+                    ended.origin
+                ));
             }
         }
 

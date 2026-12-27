@@ -65,7 +65,7 @@ The log is `~/Library/Logs/memory-watcher.log`. Each program is logged once when
 
 ```text
 2030-01-31 12:00:05 would stop: parser-0123456789abcdef (pid 4242), 12.3 GB, limit for one program 12.0 GB; started by cargo < zsh < my-agent < launchd; folder /work/parser; folder of my-agent /work
-2030-01-31 12:07:40 ended: parser-0123456789abcdef (pid 4242), peak 18.9 GB
+2030-01-31 12:07:40 ended: parser-0123456789abcdef (pid 4242), peak 18.9 GB; started by cargo < zsh < my-agent < launchd; folder /work/parser; folder of my-agent /work
 ```
 
 Programs that used more than half of the limit for one program are also logged when they end. This shows whether the limit fits.

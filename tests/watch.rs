@@ -127,6 +127,9 @@ fn with_stop_a_program_is_stopped_and_others_are_left_alone() {
     assert_eq!(outside.running(), 1, "{log}");
     assert_eq!(lines_with(&log, " stopped: "), 1, "{log}");
     assert_eq!(lines_with(&log, "ended: "), 1, "{log}");
+    // Both lines say where the program came from.
+    assert_eq!(lines_with(&log, "; started by "), 2, "{log}");
+    assert_eq!(lines_with(&log, "; folder of "), 2, "{log}");
     assert!(
         !log.contains(&format!("(pid {})", outside.helpers[0])),
         "{log}"
